@@ -1,64 +1,89 @@
-from nodo import Nodo
+from estructuras.nodo import Nodo
 
-class Colas:
+
+class Cola:
+    """Cola: el primero en entrar es el primero en salir."""
+
     def __init__(self):
-        self.frente = None
-        self.final = None
+        self._frente = None
+        self._final = None
+        self._tamano = 0
 
+    # O(1): agrega al final usando la referencia _final.
     def encolar(self, dato):
+        """Agrega un dato al final de la cola."""
         nuevo = Nodo(dato)
-
-        if self.final is None:
-            self.frente = nuevo
-            self.final = nuevo
+        if self._final is None:
+            self._frente = nuevo
         else:
-            self.final.siguiente = nuevo
-            self.final = nuevo
+            self._final.siguiente = nuevo
+        self._final = nuevo
+        self._tamano += 1
 
+    # O(1): sirve para devolver un dato a su lugar al deshacer.
+    def encolar_al_frente(self, dato):
+        """Agrega un dato al frente de la cola."""
+        nuevo = Nodo(dato)
+        nuevo.siguiente = self._frente
+        self._frente = nuevo
+        if self._final is None:
+            self._final = nuevo
+        self._tamano += 1
+
+    # O(1)
     def desencolar(self):
-        if self.frente is None:
+        """Saca y retorna el dato del frente. Retorna None si esta vacia."""
+        if self._frente is None:
             return None
-
-        dato = self.frente.dato
-        self.frente = self.frente.siguiente
-
-        if self.frente is None:
-            self.final = None
-
+        dato = self._frente.dato
+        self._frente = self._frente.siguiente
+        if self._frente is None:
+            self._final = None
+        self._tamano -= 1
         return dato
 
+    # O(1)
+    def frente(self):
+        """Retorna el dato del frente sin sacarlo. None si esta vacia."""
+        if self._frente is None:
+            return None
+        return self._frente.dato
+
+    # O(1)
     def esta_vacia(self):
-        return self.frente is None
+        """Indica si la cola no tiene datos."""
+        return self._frente is None
 
-    def mostrar(self):
-        actual = self.frente
-
+    # O(n): puede tener que recorrer toda la cola.
+    def eliminar(self, dato):
+        """Elimina la primera coincidencia de dato. Retorna True si lo encontro."""
+        anterior = None
+        actual = self._frente
         while actual is not None:
-            print(actual.dato)
+            if actual.dato == dato:
+                if anterior is None:
+                    self._frente = actual.siguiente
+                else:
+                    anterior.siguiente = actual.siguiente
+                if actual is self._final:
+                    self._final = anterior
+                self._tamano -= 1
+                return True
+            anterior = actual
+            actual = actual.siguiente
+        return False
+
+    # O(n)
+    def mostrar(self):
+        """Imprime los datos del frente al final."""
+        if self._frente is None:
+            print("  (vacia)")
+            return
+        actual = self._frente
+        while actual is not None:
+            print(" ", actual.dato)
             actual = actual.siguiente
 
-class ColaPrioridad:
-    def __init__(self):
-        self.urgentes = Colas()
-        self.normales = Colas()
-
-    def encolar(self, dato, urgente=False):
-        if urgente:
-            self.urgentes.encolar(dato)
-            print("Pedido urgente agregado")
-        else:
-            self.normales.encolar(dato)
-            print("Pedido normal agregado")
-
-    def desencolar(self):
-        if not self.urgentes.esta_vacia():
-            return self.urgentes.desencolar()
-
-        return self.normales.desencolar()
-
-    def mostrar(self):
-        print("PEDIDOS URGENTES:")
-        self.urgentes.mostrar()
-
-        print("PEDIDOS NORMALES:")
-        self.normales.mostrar()
+    # O(1)
+    def __len__(self):
+        return self._tamano

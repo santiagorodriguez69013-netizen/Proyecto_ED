@@ -1,4 +1,4 @@
-from nodo import Nodo
+from estructuras.nodo import Nodo
 
 class Pila:
     def __init__(self):
@@ -12,23 +12,22 @@ class Pila:
         self.cantidad += 1
 
     def desapilar(self):
-        if self.esta_vacia():
-            return None
-
+        if self.tope is None:
+            raise IndexError("Pila vacía")
         dato = self.tope.dato
         self.tope = self.tope.siguiente
         self.cantidad -= 1
 
         return dato
 
+
     def cima(self):
-        if self.esta_vacia():
-            return None
+        if self.tope is None:
+            raise IndexError("Pila Vacía")
+        
 
         return self.tope.dato
 
-    def esta_vacia(self):
-        return self.tope is None
-
+    
     def __len__(self):
         return self.cantidad
