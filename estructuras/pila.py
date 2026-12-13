@@ -1,48 +1,34 @@
-"""Pila (LIFO) con nodos enlazados."""
-from typing import Generic, TypeVar
+from nodo import Nodo
 
-from estructuras.nodo import Nodo
-
-T = TypeVar("T")
-
-
-class Pila(Generic[T]):
-    """Pila: el último en entrar es el primero en salir."""
-
+class Pila:
     def __init__(self):
-        self._cima = None
-        self._tamano = 0
+        self.tope = None
+        self.cantidad = 0
 
-    def apilar(self, dato: T):
-        """Pone un dato en la cima."""
-        
+    def apilar(self, dato):
         nuevo = Nodo(dato)
-        nuevo._siguiente = self._cima
-        self._cima = nuevo
-        self._tamano += 1
+        nuevo.siguiente = self.tope
+        self.tope = nuevo
+        self.cantidad += 1
 
-    def desapilar(self) -> T:
-        """Quita y retorna la cima. Lanza error si está vacía."""
-        
-        if self._cima is None:
-            return "La pila está vacía"
-        dato = self._cima._dato
-        self._cima = self._cima._siguiente
-        self._tamano -= 1
+    def desapilar(self):
+        if self.esta_vacia():
+            return None
+
+        dato = self.tope.dato
+        self.tope = self.tope.siguiente
+        self.cantidad -= 1
+
         return dato
 
-    def cima(self) -> T:
-        """Retorna la cima sin quitarla. Lanza error si está vacía."""
-        
-        if self._cima is None:
-            return "La pila está vacía"
-        return self._cima._dato
+    def cima(self):
+        if self.esta_vacia():
+            return None
+
+        return self.tope.dato
 
     def esta_vacia(self):
+        return self.tope is None
 
-        """True si no tiene elementos."""
-
-        if self.cima is None:
-            return True
-        return False
-
+    def __len__(self):
+        return self.cantidad
