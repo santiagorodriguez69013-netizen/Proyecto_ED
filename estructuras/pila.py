@@ -28,6 +28,10 @@ class Pila:
 
         return self.tope.dato
 
+
+    def esta_vacia(self):
+        return self.tope is None
+
     
     def __len__(self):
         return self.cantidad
