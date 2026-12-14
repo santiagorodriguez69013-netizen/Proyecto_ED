@@ -1,35 +1,43 @@
 from enum import Enum
 
+
 class EstadoPedido(Enum):
-    En_espera = "En espera"
-    Asignado = "Asignado"
-    Entregado = "Entregado"
-    Cancelado = "Cancelado"
+    """Estados posibles de un pedido."""
+    EN_ESPERA = "En espera"
+    ASIGNADO = "Asignado"
+    ENTREGADO = "Entregado"
+    CANCELADO = "Cancelado"
+
 
 class Pedido:
+    """Un pedido de domicilio hecho por un cliente."""
+
     def __init__(self, id, codigo_cliente, descripcion, valor,
                  barrio_destino, urgente=False):
-
         self.id = id
         self.codigo_cliente = codigo_cliente
         self.descripcion = descripcion
         self.valor = valor
         self.barrio_destino = barrio_destino
         self.urgente = urgente
-        self.estado = EstadoPedido.En_espera
+        self.estado = EstadoPedido.EN_ESPERA
 
+    # O(1)
     def cambiar_estado(self, nuevo_estado):
-        if isinstance(nuevo_estado, EstadoPedido):
-            self.estado = nuevo_estado
-            return True
+        """Cambia el estado del pedido."""
+        self.estado = nuevo_estado
 
-        return False
-
+    # O(1)
     def mostrar(self):
-        print("ID:", self.id)
-        print("Cliente:", self.codigo_cliente)
-        print("Descripcion:", self.descripcion)
-        print("Valor:", self.valor)
-        print("Barrio:", self.barrio_destino)
-        print("Urgente:", self.urgente)
-        print("Estado:", self.estado.value)
+        """Imprime el pedido."""
+        print(self)
+
+    def __str__(self):
+        if self.urgente:
+            tipo = "URGENTE"
+        else:
+            tipo = "normal"
+        return ("Pedido #" + str(self.id) + " | cliente " + str(self.codigo_cliente)
+                + " | " + self.descripcion + " | $" + str(self.valor)
+                + " | " + self.barrio_destino + " | " + tipo
+                + " | " + self.estado.value)
